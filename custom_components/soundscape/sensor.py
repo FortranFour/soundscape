@@ -12,6 +12,9 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
 class NowHearing(SoundscapeEntity, SensorEntity):
     _attr_name = "Now hearing"
     _attr_icon = "mdi:waveform"
+    # The list of current sounds changes with every confidence update; it is for automations
+    # and the card, not for history, so the recorder keeps only the state.
+    _unrecorded_attributes = frozenset({"sounds"})
 
     def __init__(self, hub) -> None:
         super().__init__(hub, "now_hearing")
@@ -20,7 +23,10 @@ class NowHearing(SoundscapeEntity, SensorEntity):
         return sorted(self.hub.fusion.active.values(), key=lambda e: -e.conf)
 
     def _value(self):
-        return tuple((e.id, e.label, e.mic) for e in self._active())
+        # Write only when the loudest-confidence label changes or a sound starts or ends,
+        # not each time two sounds swap places as their confidences move.
+        ev = self._active()
+        return (ev[0].label if ev else None, frozenset((e.id, e.mic) for e in ev))
 
     @property
     def native_value(self) -> str:

@@ -188,6 +188,8 @@ audio:
 - A binary sensor each for siren, coyote, dog, bird, vehicle, car alarm, breaking glass, bang, alarm, aircraft (any kind), helicopter and Osprey, with where and why in the attributes while on, and the same for the last detection (`last_heard`, `last_evidence`, `last_levels` and so on) once off.
 - A `soundscape_event` on the event bus when a sound starts and when it ends.
 
+History keeps the state of each of these and what was heard where; the detail that changes second by second (confidence, evidence, levels, the full list of current sounds) is in the attributes but is not recorded, so the database stays small.
+
 ## Development
 
 ```

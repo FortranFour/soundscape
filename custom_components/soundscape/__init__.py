@@ -394,8 +394,11 @@ class Hub:
             if not obj.startswith(slug + "_"):
                 continue
             rest = obj[len(slug) + 1:]
+            video = self.fusion is not None and self.fusion.video
             if domain == "binary_sensor" and rest.endswith("_sound") and rest[:-6] in FRIGATE_AUDIO:
                 return self._slug[slug], "audio", rest[:-6]
+            if not video:
+                return None   # camera sightings are off: object counts are not followed at all
             if domain == "sensor" and rest.endswith("_active_count") and rest[:-13] in FRIGATE_MOVING:
                 return self._slug[slug], "object", rest[:-13]
             if domain == "sensor" and rest == "dog_count":

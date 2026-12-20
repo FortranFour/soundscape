@@ -13,6 +13,11 @@ async def async_setup_entry(hass, entry, async_add_entities) -> None:
 
 
 class Heard(SoundscapeEntity, BinarySensorEntity):
+    # What and where stay in history; the working detail (confidence, evidence, levels) does not.
+    _unrecorded_attributes = frozenset({
+        "detail", "compass", "bearing", "conf", "evidence",
+        "last_detail", "last_compass", "last_conf", "last_evidence", "last_levels", "last_seconds"})
+
     def __init__(self, hub, cls: str) -> None:
         super().__init__(hub, cls)
         self._cls = cls

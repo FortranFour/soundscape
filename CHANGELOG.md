@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2
+
+- Much less for Home Assistant's database to store. `sensor.soundscape_now_hearing` is written only when the sound shown changes or a sound starts or ends, no longer each time two sounds trade places as their confidences move. Its `sounds` list is left out of history.
+- The binary sensors keep what was heard and where (`label`, `mic`, `last_heard`, `last_label`, `last_mic`) in history; the working detail (confidence, bearing, evidence, levels) stays in the attributes but is no longer recorded.
+- With camera sightings switched off, Frigate's object counts are no longer followed at all.
+
 ## 0.7.1
 
 - Stopping Soundscape now waits for each ffmpeg process and its error reader to finish. On a slow machine the reader could outlive the stop, which is what failed the GitHub test run.

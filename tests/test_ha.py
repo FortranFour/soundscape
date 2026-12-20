@@ -68,6 +68,8 @@ async def test_flow_capture_and_feed(hass, hass_ws_client, tmp_path, socket_enab
     assert entry.options["adsb_radius_km"] == 14.5
     assert hass.states.get("binary_sensor.soundscape_siren").state == "off"
     assert hass.states.get("sensor.soundscape_now_hearing").state == "Quiet"
+    tracked = hass.data["soundscape"]._tracked        # camera sightings are off: object counts are not followed
+    assert "binary_sensor.front_bark_sound" in tracked and "sensor.backyard_dog_count" not in tracked
 
     fired = []
     hass.bus.async_listen("soundscape_event", lambda e: fired.append(e.data))
