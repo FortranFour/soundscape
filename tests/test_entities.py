@@ -27,8 +27,24 @@ def test_now_hearing_ignores_reordering():
     assert s._value() == first
     plane.conf = 0.9                       # a different sound is now on top: that is a change
     assert s._value() != first and s.native_value == "Aircraft"
-    hub.fusion.active.pop(1)               # a sound ends: also a change
-    assert s._value()[1] == frozenset({(2, "backyard")})
+    moved = s._value()
+    plane.mic = "front"                    # placed at another microphone: not a reason to write
+    assert s._value() == moved
+    hub.fusion.active.pop(1)               # a sound ends: a change
+    assert s._value()[1] == frozenset({2})
+
+
+def test_heard_ignores_microphone_changes():
+    bird = _ev(1, "House Finch", "front", 0.7)
+    bird.cls = "bird"
+    h = Heard(_hub(bird), "bird")
+    h._events = lambda: [bird]
+    bird.as_dict = lambda: {k: getattr(bird, k, None) for k in ("label", "mic", "conf")} | {
+        "detail": None, "compass": None, "evidence": [], "levels": {}}
+    bird.start = bird.last = 0.0
+    first = h._value()
+    bird.mic = "driveway"
+    assert h._value() == first
 
 
 def test_recorder_keeps_only_what_and_where():

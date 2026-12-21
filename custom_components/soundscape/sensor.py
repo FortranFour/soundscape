@@ -23,10 +23,11 @@ class NowHearing(SoundscapeEntity, SensorEntity):
         return sorted(self.hub.fusion.active.values(), key=lambda e: -e.conf)
 
     def _value(self):
-        # Write only when the loudest-confidence label changes or a sound starts or ends,
-        # not each time two sounds swap places as their confidences move.
+        # Write only when the label shown changes or a sound starts or ends: not when two sounds
+        # swap places as their confidences move, nor when a sound is placed at another microphone
+        # (a bird heard everywhere moves between them every second).
         ev = self._active()
-        return (ev[0].label if ev else None, frozenset((e.id, e.mic) for e in ev))
+        return (ev[0].label if ev else None, frozenset(e.id for e in ev))
 
     @property
     def native_value(self) -> str:

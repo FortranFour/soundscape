@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- A sound heard at several microphones (a bird, say) is placed at whichever hears it best, and that can change every second. The sensors no longer write a new state each time it does: `now_hearing` and the binary sensors change only when what is heard changes or a sound starts or ends.
+
 ## 0.7.2
 
 - Much less for Home Assistant's database to store. `sensor.soundscape_now_hearing` is written only when the sound shown changes or a sound starts or ends, no longer each time two sounds trade places as their confidences move. Its `sounds` list is left out of history.

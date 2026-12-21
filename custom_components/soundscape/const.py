@@ -1,6 +1,6 @@
 """Constants for Soundscape."""
 DOMAIN = "soundscape"
-VERSION = "0.7.2"
+VERSION = "0.7.3"
 EVENT = "soundscape_event"
 
 CONF_FRIGATE_URL = "frigate_url"

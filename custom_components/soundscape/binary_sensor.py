@@ -39,7 +39,8 @@ class Heard(SoundscapeEntity, BinarySensorEntity):
                 "last_seconds": round(e.last - e.start),
                 **{f"last_{k}": d[k] for k in ("label", "detail", "mic", "compass", "conf", "evidence", "levels")},
             }
-        return (bool(ev), ev[0].label if ev else None, ev[0].mic if ev else None)
+        # Not the microphone: a sound heard at several moves between them from second to second.
+        return (bool(ev), ev[0].label if ev else None)
 
     @property
     def is_on(self) -> bool:
